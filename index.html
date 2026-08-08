@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asesmen LKPD Bunga Tunggal & Majemuk</title>
+<style>
+:root{--blue:#1261a0;--dark:#0b3d6e;--yellow:#ffc928;--bg:#f3f8fc;--card:#fff;--text:#18324b;--muted:#64748b;--green:#16834b;--red:#c83b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,var(--dark),var(--blue));color:#fff;padding:22px 28px;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}
+header h1{margin:0;font-size:24px}header p{margin:3px 0 0;color:#e8f4ff}
+.layout{display:flex;min-height:calc(100vh - 95px)}
+nav{position:fixed;top:95px;bottom:0;width:280px;background:#fff;border-right:1px solid #d9e5ef;padding:16px;overflow:auto}
+nav button{width:100%;border:0;border-radius:10px;padding:11px 13px;margin:5px 0;text-align:left;font-weight:700;color:var(--dark);background:#edf5fb;cursor:pointer}
+nav button:hover,nav button.active{background:var(--blue);color:white}
+main{margin-left:280px;width:100%;max-width:1150px;padding:25px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid #dce7ef;border-radius:16px;padding:21px;margin-bottom:18px;box-shadow:0 4px 15px #0b3d6e0b}
+.hero{background:linear-gradient(135deg,#e9f5ff,#fff9db);border-left:6px solid var(--yellow)}
+h2{color:var(--dark);margin-top:0}h3{color:var(--blue);margin-top:5px}
+.badge{display:inline-block;background:var(--yellow);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+label{display:block;font-weight:700;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #c8d7e5;border-radius:9px;font:inherit;background:white}
+textarea{min-height:80px;resize:vertical}
+button.action{border:0;border-radius:9px;padding:10px 15px;font-weight:800;background:var(--blue);color:#fff;cursor:pointer;margin:4px}
+button.yellow{background:var(--yellow);color:#4b3b00}button.gray{background:#e8eef4;color:var(--dark)}
+.question{padding:14px;border:1px solid #e0e9f0;border-radius:12px;background:#f9fcfe;margin:12px 0}
+.option{margin:7px 0;padding:8px;border-radius:8px;background:#eef5fa}.option input{width:auto;margin-right:8px}
+.rubric{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #cbd8e4;padding:9px;text-align:left;vertical-align:top}th{background:#eaf3fa}
+.formula{background:#102f4c;color:white;border-radius:9px;text-align:center;padding:12px;font-size:18px}
+.result{font-weight:800;padding:10px;border-radius:9px;background:#eaf8f0;color:#12643d;margin-top:10px}
+.progress{height:10px;background:#dce7f0;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:800px){nav{position:static;width:100%;display:flex;overflow:auto;gap:5px;padding:8px}.layout{display:block}nav button{min-width:170px}main{margin-left:0;padding:15px}header{position:static}}
+@media print{header,nav,.no-print,footer{display:none!important}main{margin:0;max-width:none}.page{display:none}.page.active{display:block}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>📊 Website Asesmen Matematika</h1>
+<p>Bunga Tunggal & Bunga Majemuk • SMK TI Pelita Nusantara • Yogi Takul Bahar, S.Pd.</p>
+</header>
+
+<div class="layout">
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Beranda</button>
+<button onclick="showPage('p1',this)">1️⃣ Asesmen Pertemuan 1</button>
+<button onclick="showPage('p2',this)">2️⃣ Asesmen Pertemuan 2</button>
+<button onclick="showPage('p3',this)">3️⃣ Asesmen Pertemuan 3</button>
+<button onclick="showPage('p4',this)">4️⃣ Asesmen Pertemuan 4</button>
+<button onclick="showPage('p5',this)">5️⃣ Asesmen Pertemuan 5</button>
+<button onclick="showPage('rekap',this)">📈 Rekap Nilai</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="card hero">
+<span class="badge">ASESMEN INTERAKTIF</span>
+<h2>Asesmen Pertemuan 1–5</h2>
+<p>Website ini memuat <b>Asesmen for Learning, Asesmen as Learning, dan Asesmen of Learning</b> untuk pembelajaran bunga tunggal dan bunga majemuk.</p>
+<button class="action yellow" onclick="saveAll()">💾 Simpan Semua</button>
+<button class="action gray" onclick="window.print()">🖨️ Cetak</button>
+</div>
+<div class="card">
+<h3>Identitas Murid</h3>
+<div class="grid">
+<div><label>Nama</label><input data-save id="nama" placeholder="Nama lengkap"></div>
+<div><label>Kelas / Konsentrasi</label><select data-save id="kelas"><option value="">Pilih</option><option>PPLGM</option><option>TJKT</option><option>DKV</option><option>MPLB</option><option>AKL</option></select></div>
+<div><label>Kelompok</label><input data-save id="kelompok"></div>
+<div><label>Tanggal</label><input data-save id="tanggal" type="date"></div>
+</div>
+</div>
+<div class="card">
+<h3>Komponen Asesmen</h3>
+<ul>
+<li><b>Asesmen for Learning:</b> digunakan untuk mengetahui pemahaman awal dan memberikan umpan balik selama proses belajar.</li>
+<li><b>Asesmen as Learning:</b> berupa refleksi, asesmen diri, dan asesmen teman untuk melatih kesadaran belajar.</li>
+<li><b>Asesmen of Learning:</b> digunakan untuk mengukur ketercapaian tujuan pembelajaran pada akhir pertemuan.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Progress Pengisian</h3>
+<p>Terisi: <b id="pct">0%</b></p><div class="progress"><span id="bar"></span></div>
+</div>
+</section>
+
+<section id="p1" class="page">
+<div class="card hero"><span class="badge">PERTEMUAN 1 • PBL</span><h2>Asesmen: Menjelaskan Konsep Bunga Tunggal</h2></div>
+<div class="card">
+<h3>A. Asesmen for Learning</h3>
+<p><b>Diagnostik awal:</b> pilih jawaban yang paling tepat.</p>
+<div class="question"><b>1. Jika modal Rp1.000.000 mendapat bunga 5% per tahun, bunga tahun pertama adalah...</b>
+<div class="option"><input type="radio" name="p1q1" data-save> Rp5.000</div><div class="option"><input type="radio" name="p1q1" data-save> Rp50.000</div><div class="option"><input type="radio" name="p1q1" data-save> Rp500.000</div><div class="option"><input type="radio" name="p1q1" data-save> Rp1.050.000</div></div>
+<div class="question"><b>2. Pada bunga tunggal, bunga setiap periode dihitung berdasarkan...</b>
+<div class="option"><input type="radio" name="p1q2" data-save> Modal awal</div><div class="option"><input type="radio" name="p1q2" data-save> Nilai akhir</div><div class="option"><input type="radio" name="p1q2" data-save> Bunga sebelumnya</div><div class="option"><input type="radio" name="p1q2" data-save> Jumlah periode saja</div></div>
+<label>Catatan umpan balik guru</label><textarea data-save></textarea>
+</div>
+<div class="card">
+<h3>B. Asesmen as Learning</h3>
+<label>Saya dapat menjelaskan pengertian bunga tunggal.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Hal yang saya pahami</label><textarea data-save></textarea>
+<label>Hal yang perlu diperbaiki</label><textarea data-save></textarea>
+<label>Penilaian diri (1–4)</label><input data-save type="number" min="1" max="4">
+</div>
+<div class="card">
+<h3>C. Asesmen of Learning</h3>
+<p>Jawablah secara lengkap.</p>
+<div class="question"><b>1.</b> Jelaskan dengan kata-katamu sendiri apa yang dimaksud bunga tunggal.</div><textarea data-save></textarea>
+<div class="question"><b>2.</b> Jelaskan hubungan modal, tingkat bunga, waktu, dan besar bunga.</div><textarea data-save></textarea>
+<div class="question"><b>3.</b> Mengapa bunga tunggal disebut “tunggal”?</div><textarea data-save></textarea>
+<label>Skor akhir guru (0–100)</label><input data-save id="score1" type="number" min="0" max="100">
+</div>
+</section>
+
+<section id="p2" class="page">
+<div class="card hero"><span class="badge">PERTEMUAN 2 • PBL</span><h2>Asesmen: Menghitung Bunga Tunggal</h2></div>
+<div class="card"><h3>A. Asesmen for Learning — Cek Pemahaman</h3>
+<div class="question"><b>1.</b> Modal Rp2.000.000, bunga 6% per tahun selama 3 tahun. Berapa bunga?</div><textarea data-save></textarea>
+<div class="question"><b>2.</b> Modal Rp5.000.000, bunga 4% per tahun selama 2 tahun. Berapa nilai akhir?</div><textarea data-save></textarea>
+<label>Umpan balik guru</label><textarea data-save></textarea></div>
+<div class="card"><h3>B. Asesmen as Learning — Penilaian Diri</h3>
+<label>Saya dapat menggunakan rumus B = M × i × t.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Saya teliti mengubah persen menjadi desimal.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Kesalahan perhitungan yang saya temukan</label><textarea data-save></textarea>
+<label>Skor penilaian diri (1–4)</label><input data-save type="number" min="1" max="4"></div>
+<div class="card"><h3>C. Asesmen of Learning — Tes Individu</h3>
+<div class="question"><b>1.</b> Ani menabung Rp4.000.000 dengan bunga tunggal 5% per tahun selama 3 tahun. Hitung besar bunga dan nilai akhirnya.</div><textarea data-save></textarea>
+<div class="question"><b>2.</b> Budi memperoleh bunga Rp600.000 dari modal Rp5.000.000 selama 2 tahun. Tentukan tingkat bunga per tahun.</div><textarea data-save></textarea>
+<div class="question"><b>3.</b> Modal Rp8.000.000 mendapat bunga 7% per tahun. Berapa modal akhir setelah 4 tahun?</div><textarea data-save></textarea>
+<label>Skor akhir guru (0–100)</label><input data-save id="score2" type="number" min="0" max="100"></div>
+</section>
+
+<section id="p3" class="page">
+<div class="card hero"><span class="badge">PERTEMUAN 3 • PBL</span><h2>Asesmen: Menjelaskan Konsep Bunga Majemuk</h2></div>
+<div class="card"><h3>A. Asesmen for Learning</h3>
+<div class="question"><b>1.</b> Modal Rp2.000.000 mendapat bunga 10% per tahun. Setelah tahun pertama menjadi Rp2.200.000. Bunga tahun kedua dihitung dari...</div>
+<div class="option"><input type="radio" name="p3q1" data-save> Rp2.000.000</div><div class="option"><input type="radio" name="p3q1" data-save> Rp2.200.000</div>
+<div class="question"><b>2.</b> Mengapa bunga majemuk dapat menghasilkan pertumbuhan yang semakin besar?</div><textarea data-save></textarea>
+<label>Umpan balik guru</label><textarea data-save></textarea></div>
+<div class="card"><h3>B. Asesmen as Learning</h3>
+<label>Saya memahami bahwa bunga dapat menjadi bagian dari modal periode berikutnya.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Saya dapat menjelaskan perbedaan bunga tunggal dan majemuk.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Jelaskan konsep bunga majemuk dengan kalimat sendiri.</label><textarea data-save></textarea>
+<label>Skor penilaian diri (1–4)</label><input data-save type="number" min="1" max="4"></div>
+<div class="card"><h3>C. Asesmen of Learning</h3>
+<div class="question"><b>1.</b> Jelaskan konsep bunga majemuk.</div><textarea data-save></textarea>
+<div class="question"><b>2.</b> Jelaskan perbedaan dasar bunga tunggal dan bunga majemuk.</div><textarea data-save></textarea>
+<div class="question"><b>3.</b> Modal Rp3.000.000 mendapat bunga majemuk 10% per tahun. Tuliskan perkembangan nilai selama 3 tahun.</div><textarea data-save></textarea>
+<label>Skor akhir guru (0–100)</label><input data-save id="score3" type="number" min="0" max="100"></div>
+</section>
+
+<section id="p4" class="page">
+<div class="card hero"><span class="badge">PERTEMUAN 4 • PBL</span><h2>Asesmen: Menghitung Nilai Akhir Bunga Majemuk</h2></div>
+<div class="card"><h3>A. Asesmen for Learning</h3>
+<div class="question"><b>1.</b> Ubah 8% menjadi bilangan desimal.</div><input data-save>
+<div class="question"><b>2.</b> Tuliskan rumus nilai akhir bunga majemuk.</div><input data-save>
+<label>Umpan balik guru</label><textarea data-save></textarea></div>
+<div class="card"><h3>B. Asesmen as Learning</h3>
+<label>Saya dapat menentukan M, i, dan n.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Saya dapat menghitung A = M(1+i)^n.</label><select data-save><option>Pilih</option><option>Belum</option><option>Mulai berkembang</option><option>Sudah</option><option>Sangat baik</option></select>
+<label>Langkah yang paling membantu saya</label><textarea data-save></textarea>
+<label>Skor penilaian diri (1–4)</label><input data-save type="number" min="1" max="4"></div>
+<div class="card"><h3>C. Asesmen of Learning — Tes Individu</h3>
+<div class="question"><b>1.</b> Modal Rp4.000.000, bunga majemuk 5% per tahun selama 3 tahun. Hitung nilai akhir.</div><textarea data-save></textarea>
+<div class="question"><b>2.</b> Modal Rp10.000.000, bunga majemuk 6% per tahun selama 5 tahun. Hitung nilai akhir.</div><textarea data-save></textarea>
+<div class="question"><b>3.</b> Bandingkan nilai akhir modal Rp8.000.000 dengan bunga 5% dan 6% selama 4 tahun.</div><textarea data-save></textarea>
+<label>Skor akhir guru (0–100)</label><input data-save id="score4" type="number" min="0" max="100"></div>
+</section>
+
+<section id="p5" class="page">
+<div class="card hero"><span class="badge">PERTEMUAN 5 • PJBL</span><h2>Asesmen Proyek: Simulasi Tabungan</h2></div>
+<div class="card"><h3>A. Asesmen for Learning — Perencanaan</h3>
+<label>Tujuan proyek</label><textarea data-save></textarea>
+<label>Masalah/konteks yang dipilih</label><textarea data-save></textarea>
+<label>Data awal yang digunakan</label><textarea data-save></textarea>
+<label>Umpan balik guru terhadap rancangan</label><textarea data-save></textarea></div>
+<div class="card"><h3>B. Asesmen as Learning — Refleksi & Teman</h3>
+<label>Kontribusi saya dalam kelompok</label><textarea data-save></textarea>
+<label>Hal yang saya lakukan dengan baik</label><textarea data-save></textarea>
+<label>Hal yang perlu saya perbaiki</label><textarea data-save></textarea>
+<label>Nama teman yang dinilai</label><input data-save>
+<label>Kontribusi teman tersebut (1–4)</label><input data-save type="number" min="1" max="4">
+<label>Kerja sama teman (1–4)</label><input data-save type="number" min="1" max="4">
+<label>Tanggung jawab teman (1–4)</label><input data-save type="number" min="1" max="4"></div>
+<div class="card"><h3>C. Asesmen of Learning — Rubrik Produk & Presentasi</h3>
+<div class="rubric"><table><thead><tr><th>Aspek</th><th>4</th><th>3</th><th>2</th><th>1</th><th>Skor</th></tr></thead>
+<tbody>
+<tr><td>Ketepatan konsep</td><td>Semua konsep tepat</td><td>Ada sedikit kekeliruan</td><td>Beberapa konsep keliru</td><td>Tidak memahami konsep</td><td><input data-save type="number" min="1" max="4"></td></tr>
+<tr><td>Ketepatan perhitungan</td><td>Semua benar dan rinci</td><td>1 kesalahan kecil</td><td>Beberapa kesalahan</td><td>Banyak kesalahan</td><td><input data-save type="number" min="1" max="4"></td></tr>
+<tr><td>Perbandingan</td><td>Analisis sangat jelas</td><td>Jelas</td><td>Kurang lengkap</td><td>Tidak ada analisis</td><td><input data-save type="number" min="1" max="4"></td></tr>
+<tr><td>Kreativitas produk</td><td>Sangat menarik dan informatif</td><td>Menarik</td><td>Cukup</td><td>Kurang</td><td><input data-save type="number" min="1" max="4"></td></tr>
+<tr><td>Presentasi</td><td>Sangat jelas dan percaya diri</td><td>Jelas</td><td>Kurang lancar</td><td>Tidak siap</td><td><input data-save type="number" min="1" max="4"></td></tr>
+<tr><td>Kerja sama</td><td>Sangat aktif</td><td>Aktif</td><td>Cukup</td><td>Kurang</td><td><input data-save type="number" min="1" max="4"></td></tr>
+</tbody></table></div>
+<label>Catatan guru</label><textarea data-save></textarea>
+<label>Nilai proyek akhir (0–100)</label><input data-save id="score5" type="number" min="0" max="100"></div>
+</section>
+
+<section id="rekap" class="page">
+<div class="card hero"><h2>📈 Rekap Nilai Asesmen</h2><p>Masukkan atau periksa nilai akhir setiap pertemuan.</p></div>
+<div class="card">
+<div class="grid">
+<div><label>Pertemuan 1</label><input data-save id="r1" type="number" min="0" max="100"></div>
+<div><label>Pertemuan 2</label><input data-save id="r2" type="number" min="0" max="100"></div>
+<div><label>Pertemuan 3</label><input data-save id="r3" type="number" min="0" max="100"></div>
+<div><label>Pertemuan 4</label><input data-save id="r4" type="number" min="0" max="100"></div>
+<div><label>Pertemuan 5</label><input data-save id="r5" type="number" min="0" max="100"></div>
+</div>
+<button class="action" onclick="calculate()">📊 Hitung Rekap</button>
+<div id="rekapResult"></div>
+</div>
+<div class="card"><h3>Catatan Perkembangan</h3><label>Kekuatan murid</label><textarea data-save></textarea><label>Hal yang perlu ditingkatkan</label><textarea data-save></textarea><label>Rencana tindak lanjut</label><textarea data-save></textarea></div>
+<div class="card no-print"><button class="action yellow" onclick="saveAll()">💾 Simpan Semua</button><button class="action gray" onclick="clearAll()">🗑️ Hapus Data</button><button class="action gray" onclick="window.print()">🖨️ Cetak</button></div>
+</section>
+
+<footer>SMK TI Pelita Nusantara • Asesmen Bunga Tunggal & Bunga Majemuk • Yogi Takul Bahar, S.Pd.</footer>
+</main>
+</div>
+
+<script>
+const fields=[...document.querySelectorAll('[data-save]')];
+fields.forEach((el,i)=>{
+ const key='asesmen_bunga_'+i, old=localStorage.getItem(key);
+ if(old!==null){if(el.type==='radio')el.checked=old==='true';else el.value=old;}
+ el.addEventListener('input',()=>{localStorage.setItem(key,el.type==='radio'?el.checked:el.value);updateProgress();});
+ el.addEventListener('change',()=>{localStorage.setItem(key,el.type==='radio'?el.checked:el.value);updateProgress();});
+});
+function updateProgress(){
+ let done=fields.filter(e=>e.type==='radio'?e.checked:e.value.trim()!=='').length;
+ let pct=Math.round(done/fields.length*100);
+ document.getElementById('pct').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';
+}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function saveAll(){
+ fields.forEach((el,i)=>localStorage.setItem('asesmen_bunga_'+i,el.type==='radio'?el.checked:el.value));
+ updateProgress();alert('Semua jawaban dan data asesmen berhasil disimpan di perangkat ini.');
+}
+function clearAll(){if(confirm('Hapus semua data asesmen?')){fields.forEach((el,i)=>localStorage.removeItem('asesmen_bunga_'+i));location.reload();}}
+function calculate(){
+ const ids=['r1','r2','r3','r4','r5'];let vals=ids.map(id=>parseFloat(document.getElementById(id).value)).filter(v=>!isNaN(v));
+ if(!vals.length){document.getElementById('rekapResult').innerHTML='<div class="result">Masukkan minimal satu nilai.</div>';return}
+ const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+ document.getElementById('rekapResult').innerHTML='<div class="result">Rata-rata dari '+vals.length+' pertemuan: '+avg.toFixed(2)+'</div>';
+}
+updateProgress();
+</script>
+</body>
+</html>
